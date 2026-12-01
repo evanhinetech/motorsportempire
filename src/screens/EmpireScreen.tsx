@@ -11,7 +11,10 @@ import { useActiveGame } from '../state/GameContext';
 import { SalesSection } from './SalesReport';
 import { Bar, Between, Button, C, Card, Pill, Row, Screen, Section, Segmented, Stat, font } from '../ui/kit';
 
-export default function EmpireScreen() {
+export type EmpirePart = 'factory' | 'marketing' | 'hq';
+
+/** Sections from the old Empire tab, split between the campus buildings that now hold them. */
+export function EmpireSections({ part }: { part: EmpirePart }) {
   const { game: s, act, resetGame } = useActiveGame();
   const [confirmReset, setConfirmReset] = useState(false);
   const fac = FACTORIES[s.factoryLevel];
@@ -20,19 +23,22 @@ export default function EmpireScreen() {
   const owned = s.rivals.filter((r) => r.owned);
 
   return (
-    <Screen>
+    <>
+      {part === 'hq' && (
       <Card>
         <Between>
           <View style={{ flex: 1 }}>
-            <Text style={[font.body, { fontWeight: '800', fontSize: 17 }]}>{s.company.logo} {s.company.name}</Text>
-            <Text style={font.small}>{PHILOSOPHIES[s.company.philosophy].icon} {PHILOSOPHIES[s.company.philosophy].name} · founded in {s.company.country}</Text>
+            <Text style={[font.title, { fontSize: 19 }]}>{s.company.name}</Text>
+            <Text style={font.small}>{PHILOSOPHIES[s.company.philosophy].name} · founded in {s.company.country}</Text>
           </View>
         </Between>
         {owned.length > 0 && <Text style={{ color: C.gold, fontWeight: '700' }}>Group brands: {owned.map((r) => r.name).join(', ')}</Text>}
       </Card>
+      )}
 
-      <SalesSection s={s} />
+      {part === 'marketing' && <SalesSection s={s} />}
 
+      {part === 'factory' && (
       <Section title="Manufacturing">
         <Card>
           <Text style={[font.title, { fontSize: 18 }]}>{fac.name}</Text>
@@ -55,7 +61,9 @@ export default function EmpireScreen() {
           )}
         </Card>
       </Section>
+      )}
 
+      {part === 'marketing' && (<>
       <Section title="Marketing">
         <Card>
           <Segmented
@@ -91,7 +99,9 @@ export default function EmpireScreen() {
           );
         })}
       </Section>
+      </>)}
 
+      {part === 'hq' && (<>
       <Section title="Competitors">
         {s.rivals.filter((r) => r.alive || r.owned || r.wealth < -80).map((r) => {
           const st = acquisitionStatus(s, r);
@@ -160,6 +170,15 @@ export default function EmpireScreen() {
       ) : (
         <Button kind="ghost" label="New game" onPress={() => setConfirmReset(true)} />
       )}
+      </>)}
+    </>
+  );
+}
+
+export default function EmpireScreen({ part }: { part: EmpirePart }) {
+  return (
+    <Screen>
+      <EmpireSections part={part} />
     </Screen>
   );
 }

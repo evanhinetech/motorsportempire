@@ -11,11 +11,12 @@ export function TabIcon({ tab, color, size = 24 }: { tab: Tab; color: string; si
   return (
     <View style={{ position: 'relative' }}>
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      {tab === 'hq' && (<><Path d="M3 21 V10 L12 4 L21 10 V21 Z" {...p} /><Path d="M9 21 V14 H15 V21" {...p} /></>)}
-      {tab === 'cars' && (<><Path d="M3 16 L5 11 L9 10 L12 6 H17 L20 10 V16 Z" {...p} /><Circle cx={7.5} cy={17} r={2} {...p} /><Circle cx={17} cy={17} r={2} {...p} /></>)}
-      {tab === 'research' && (<><Path d="M9 3 H15 M10 3 V9 L5 19 Q4 21 6 21 H18 Q20 21 19 19 L14 9 V3" {...p} /><Path d="M7 15 H17" {...p} /></>)}
-      {tab === 'racing' && (<><Path d="M5 21 V3" {...p} /><Path d="M6 4 H19 L16 8.5 L19 13 H6" {...p} /></>)}
-      {tab === 'empire' && (<><Circle cx={12} cy={12} r={9} {...p} /><Path d="M3 12 H21 M12 3 Q16 12 12 21 Q8 12 12 3" {...p} /></>)}
+      {tab === 'campus' && (<><Path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20 Z" {...p} /><Path d="M9 4 V18 M15 6 V20" {...p} /></>)}
+      {tab === 'factory' && (<><Path d="M3 21 V11 L8 8 V11 L13 8 V11 L18 8 V21 Z" {...p} /><Path d="M18 21 V4 H21 V21" {...p} /><Path d="M7 16 H9 M12 16 H14" {...p} /></>)}
+      {tab === 'marketing' && (<><Path d="M4 10 V14 H7 L15 18 V6 L7 10 Z" {...p} /><Path d="M7 14 L8.5 20 H11 L10 15" {...p} /><Path d="M18 9 Q20 12 18 15" {...p} /></>)}
+      {tab === 'lab' && (<><Path d="M9 3 H15 M10 3 V9 L5 19 Q4 21 6 21 H18 Q20 21 19 19 L14 9 V3" {...p} /><Path d="M7 15 H17" {...p} /></>)}
+      {tab === 'track' && (<><Path d="M5 21 V3" {...p} /><Path d="M6 4 H19 L16 8.5 L19 13 H6" {...p} /></>)}
+      {tab === 'hq' && (<><Path d="M5 21 V5 L12 2 L19 5 V21 Z" {...p} /><Path d="M9 8 H10 M14 8 H15 M9 12 H10 M14 12 H15 M10 21 V16 H14 V21" {...p} /><Path d="M3 21 H21" {...p} /></>)}
     </Svg>
     </View>
   );

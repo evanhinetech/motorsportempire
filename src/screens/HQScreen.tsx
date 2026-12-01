@@ -47,7 +47,7 @@ function Glance({ block, art, title, sub, value, unit, onPress }: { block: Block
   );
 }
 
-export default function HQScreen({ go }: { go: (t: Tab) => void }) {
+export default function HQScreen({ go, footer }: { go: (t: Tab) => void; footer?: React.ReactNode }) {
   const { game: s } = useActiveGame();
   const last = s.reports[0];
   const prod = s.cars.filter((c) => c.status === 'production');
@@ -55,10 +55,10 @@ export default function HQScreen({ go }: { go: (t: Tab) => void }) {
   const driver = currentDriver(s);
 
   const steps: { done: boolean; text: string; tab: Tab }[] = [
-    { done: s.cars.length > 0, text: 'Design your first road car', tab: 'cars' },
-    { done: s.racing.pendingTier !== null || s.racing.tier !== null, text: 'Pick a motorsport series', tab: 'racing' },
-    { done: !!driver, text: 'Sign a racing driver', tab: 'racing' },
-    { done: s.quarter > 0, text: 'Tap ▶ at the bottom to start the clock', tab: 'hq' },
+    { done: s.cars.length > 0, text: 'Design your first road car', tab: 'factory' },
+    { done: s.racing.pendingTier !== null || s.racing.tier !== null, text: 'Pick a motorsport series', tab: 'track' },
+    { done: !!driver, text: 'Sign a racing driver', tab: 'track' },
+    { done: s.quarter > 0, text: 'Tap ▶ at the bottom to start the clock', tab: 'campus' },
   ];
   const showSteps = steps.some((x) => !x.done) && s.quarter < 8;
 
@@ -83,7 +83,7 @@ export default function HQScreen({ go }: { go: (t: Tab) => void }) {
               <Text style={{ color: st.done ? C.faint : C.text, textDecorationLine: st.done ? 'line-through' : 'none', flex: 1 }}>
                 {st.done ? '✓  ' : '•  '}{st.text}
               </Text>
-              {!st.done && st.tab !== 'hq' && <Button small label="Go" onPress={() => go(st.tab)} />}
+              {!st.done && st.tab !== 'campus' && <Button small label="Go" onPress={() => go(st.tab)} />}
             </Between>
           ))}
         </Card>
@@ -142,12 +142,12 @@ export default function HQScreen({ go }: { go: (t: Tab) => void }) {
           <Card><Text style={font.small}>{dev.length ? `${dev.length} car${dev.length > 1 ? 's' : ''} in development.` : 'No cars on sale yet.'} Your best sellers will show here.</Text></Card>
         )}
         {[...prod].sort((a, b) => b.unitsLastQuarter - a.unitsLastQuarter).slice(0, 3).map((c) => (
-          <Glance key={c.id} block={blocks.car} onPress={() => go('cars')}
+          <Glance key={c.id} block={blocks.car} onPress={() => go('factory')}
             art={<CarArt segment={c.segment} color={s.company.color} glass={blocks.car.glass} tyre={blocks.car.tyre} outline={blocks.car.text} width={70} />}
             title={`${carTitle(c)}${c.legendary ? ' ★' : ''}`} sub={`${SEGMENT_MAP[c.segment].name} · ${price(c.price)}`}
             value={c.unitsLastQuarter.toLocaleString()} unit="sold" />
         ))}
-        <Glance block={blocks.race} onPress={() => go('racing')}
+        <Glance block={blocks.race} onPress={() => go('track')}
           art={<FlagArt color={blocks.race.text} check={blocks.race.check} />}
           title={raceTitle} sub={driver ? `${driver.name}${season ? ` · round ${season.roundsDone} of ${season.totalRounds}` : ''}` : 'No driver signed'}
           value={racePos} unit={racePos === '—' ? '' : 'table'} />
@@ -167,6 +167,7 @@ export default function HQScreen({ go }: { go: (t: Tab) => void }) {
           ))}
         </Card>
       </Section>
+      {footer}
     </Screen>
   );
 }

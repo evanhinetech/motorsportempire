@@ -11,7 +11,7 @@ import { CarArt } from '../ui/icons';
 import { useActiveGame } from '../state/GameContext';
 import { Bar, Between, Button, C, Card, Chip, Pill, Row, Screen, Section, Segmented, Sheet, Slider, Stat, font } from '../ui/kit';
 
-export default function CarsScreen() {
+export default function CarsScreen({ header }: { header?: React.ReactNode }) {
   const { game: s, act } = useActiveGame();
   const [designer, setDesigner] = useState<{ lineOf?: CarModel } | null>(null);
   const [showRetired, setShowRetired] = useState(false);
@@ -21,6 +21,7 @@ export default function CarsScreen() {
 
   return (
     <Screen>
+      {header}
       <Button label="＋ Design a new car" kind="primary" onPress={() => setDesigner({})} />
 
       {dev.length > 0 && (
