@@ -6,7 +6,8 @@ import { Platform, Pressable, View } from 'react-native';
 import { advanceQuarter, dateLabel, money, yearOf } from './src/engine/sim';
 import type { GameState } from './src/engine/types';
 import CarsScreen from './src/screens/CarsScreen';
-import EmpireScreen from './src/screens/EmpireScreen';
+import CampusScreen from './src/screens/CampusScreen';
+import EmpireScreen, { EmpireSections } from './src/screens/EmpireScreen';
 import HQScreen from './src/screens/HQScreen';
 import RacingScreen from './src/screens/RacingScreen';
 import ResearchScreen from './src/screens/ResearchScreen';
@@ -85,7 +86,7 @@ const QUARTER_MS = 10_000;
 function Shell({ t }: { t: Theme }) {
   const { game, setGame, resetGame, getGame, openSheets } = useGame();
   const s = game!;
-  const [tab, setTab] = useState<Tab>('hq');
+  const [tab, setTab] = useState<Tab>('campus');
   const [summary, setSummary] = useState<{ before: GameState; after: GameState } | null>(null);
   const [recap, setRecap] = useState<{ before: GameState; after: GameState } | null>(null);
   // The clock starts paused whenever the app opens, so nothing happens before you're ready.
@@ -132,11 +133,12 @@ function Shell({ t }: { t: Theme }) {
     <View style={{ flex: 1 }}>
       <TopBar t={t} />
       <View style={{ flex: 1 }}>
-        {tab === 'hq' && <HQScreen go={setTab} />}
-        {tab === 'cars' && <CarsScreen />}
-        {tab === 'research' && <ResearchScreen />}
-        {tab === 'racing' && <RacingScreen />}
-        {tab === 'empire' && <EmpireScreen />}
+        {tab === 'campus' && <CampusScreen go={setTab} />}
+        {tab === 'factory' && <CarsScreen header={<EmpireSections part="factory" />} />}
+        {tab === 'marketing' && <EmpireScreen part="marketing" />}
+        {tab === 'lab' && <ResearchScreen />}
+        {tab === 'track' && <RacingScreen />}
+        {tab === 'hq' && <HQScreen go={setTab} footer={<EmpireSections part="hq" />} />}
       </View>
 
       <View style={{ position: 'absolute', left: 14, right: 14, bottom: 74 + BOTTOM_INSET, gap: 8 }}>
@@ -225,9 +227,9 @@ function NavBar({ t, tab, setTab }: { t: Theme; tab: Tab; setTab: (t: Tab) => vo
           const on = x.id === tab;
           const color = on ? t.navActive : t.navText;
           return (
-            <Pressable key={x.id} accessibilityRole="button" accessibilityLabel={x.label} onPress={() => setTab(x.id)} style={{ flex: 1, alignItems: 'center', paddingVertical: 9, gap: 3 }}>
+            <Pressable key={x.id} accessibilityRole="button" accessibilityLabel={x.label} onPress={() => setTab(x.id)} style={{ flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: 9, gap: 3 }}>
               <TabIcon tab={x.id} color={color} />
-              <Text style={{ fontSize: 11, fontWeight: '800', color }}>{x.label}</Text>
+              <Text style={{ fontSize: 10.5, fontWeight: '800', color }} numberOfLines={1}>{x.label}</Text>
             </Pressable>
           );
         })}

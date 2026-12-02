@@ -1,9 +1,10 @@
-export type Tab = 'hq' | 'cars' | 'research' | 'racing' | 'empire';
+export type Tab = 'campus' | 'factory' | 'marketing' | 'lab' | 'track' | 'hq';
 
-export const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'hq', label: 'HQ', icon: '🏢' },
-  { id: 'cars', label: 'Cars', icon: '🚗' },
-  { id: 'research', label: 'R&D', icon: '🔬' },
-  { id: 'racing', label: 'Racing', icon: '🏁' },
-  { id: 'empire', label: 'Empire', icon: '🌍' },
+export const TABS: { id: Tab; label: string; building: string }[] = [
+  { id: 'campus', label: 'Campus', building: 'Campus map' },
+  { id: 'factory', label: 'Factory', building: 'Factory' },
+  { id: 'marketing', label: 'Marketing', building: 'Marketing division' },
+  { id: 'lab', label: 'Lab', building: 'Research lab' },
+  { id: 'track', label: 'Track', building: 'Race track' },
+  { id: 'hq', label: 'HQ', building: 'Company HQ' },
 ];
